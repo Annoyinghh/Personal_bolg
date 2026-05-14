@@ -3,6 +3,13 @@ from model.factor import chat_model
 from agent.tools.discord_tools import (load_discord_data, segment_conversations, 
                                         evaluate_session_validity, summarize_discord_metrics)
 
+from utils.path_tool import get_abs_path
+
+def load_main_prompt():
+    prompt_path = get_abs_path("prompts/main_prompt.txt")
+    with open(prompt_path, "r", encoding="utf-8") as f:
+        return f.read()
+
 class DiscordAnalyzerAgent:
     def __init__(self):
         self.tools = [load_discord_data, segment_conversations, 
@@ -12,7 +19,7 @@ class DiscordAnalyzerAgent:
         self.agent = create_agent(
             model=chat_model,
             tools=self.tools,
-            system_prompt="你是一个专业的 Discord 对话分析助手。请严格按照用户的要求调用工具进行分析。"
+            system_prompt=load_main_prompt()
         )
 
     def analyze(self, file_path: str, output_file: str = "analysis_report.xlsx"):

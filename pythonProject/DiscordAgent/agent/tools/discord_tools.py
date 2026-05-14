@@ -56,6 +56,13 @@ def segment_conversations(time_threshold_minutes: int = 30) -> str:
     _internal_state["sessions"] = sessions
     return f"成功切分出 {len(sessions)} 个独立会话。"
 
+from utils.path_tool import get_abs_path
+
+def load_discord_eval_prompt():
+    prompt_path = get_abs_path("prompts/discord_eval_prompt.txt")
+    with open(prompt_path, "r", encoding="utf-8") as f:
+        return f.read()
+
 @tool
 def evaluate_session_validity(session_index: int) -> str:
     """
@@ -69,20 +76,12 @@ def evaluate_session_validity(session_index: int) -> str:
     session_data = sessions[session_index]
     content_str = "\n".join([f"{m['author_name']}: {m['content']}" for m in session_data])
     
+    base_prompt = load_discord_eval_prompt()
     prompt = f"""
-    请分析以下对话内容，判断该会话是否属于“有效业务咨询”（如：咨询产品、订单、售后、价格等）。
-    如果是推销、广告、乱码或无意义的闲聊，请判定为“无效”。
-    同时请尝试提取其中的订单号（如果有）。
+    {base_prompt}
 
-    对话内容：
+    待分析对话内容：
     {content_str}
-
-    请严格按照以下格式返回 JSON：
-    {{
-        "status": "有效" 或 "无效",
-        "order_id": "订单号或无",
-        "reason": "简短原因"
-    }}
     """
     
     try:
