@@ -1,0 +1,8 @@
+chat_model_name: qwen3-max
+embedding_model_name: text-embedding-v4
+
+# 本地模型配置
+use_local_model: true
+local_base_url: http://localhost:11434/v1
+local_model_name: qwen2.5:7b
+local_api_key: ollama

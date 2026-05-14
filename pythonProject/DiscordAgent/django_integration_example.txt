@@ -1,0 +1,46 @@
+如何在 Django 中使用此 Agent：
+
+1. 将项目目录结构整合进你的 Django 项目。
+2. 在 Django 的 views.py 中调用：
+
+```python
+from agent.discord_analyzer_agent import DiscordAnalyzerAgent
+from django.http import JsonResponse
+import os
+
+def analyze_discord_logs(request):
+    if request.method == 'POST' and request.FILES.get('excel_file'):
+        uploaded_file = request.FILES['excel_file']
+        
+        # 保存临时文件
+        temp_path = f"tmp_{uploaded_file.name}"
+        with open(temp_path, 'wb+') as destination:
+            for chunk in uploaded_file.chunks():
+                destination.write(chunk)
+        
+        try:
+            # 实例化 Agent 并运行
+            analyzer = DiscordAnalyzerAgent()
+            # output_path 可以是 Django 的 media 目录
+            output_filename = f"report_{uploaded_file.name}"
+            output_path = os.path.join('media', 'reports', output_filename)
+            
+            result = analyzer.analyze(temp_path, output_path)
+            
+            # 返回结果
+            return JsonResponse({
+                "status": "success",
+                "report": result["output"],
+                "file_url": f"/media/reports/{output_filename}"
+            })
+        finally:
+            # 清理临时文件
+            if os.path.exists(temp_path):
+                os.remove(temp_path)
+    
+    return JsonResponse({"status": "error", "message": "Invalid request"})
+```
+
+3. 注意事项：
+   - 本地模型（Ollama）需要正在运行。
+   - 由于 Agent 运行较慢，实际建议使用 Celery 等异步任务队列处理。

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+env/
+venv/
+ENV/
+*.sqlite3
+*.log
+analysis_report.xlsx
+tmp_*
