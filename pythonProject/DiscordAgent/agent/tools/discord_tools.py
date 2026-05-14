@@ -103,7 +103,7 @@ def evaluate_session_validity(session_index: int) -> str:
 @tool
 def summarize_discord_metrics(output_file: str = "analysis_report.xlsx") -> str:
     """
-    汇总所有评估结果，计算指标（有效率、平均响应时间等），并生成最终报表。
+    汇总所有评估结果，计算指标（有效率、平均响应时间等），并生成包含详细信息的最终 Excel 报表。
     """
     sessions = _internal_state.get("sessions")
     evals = _internal_state.get("evaluations")
@@ -111,32 +111,47 @@ def summarize_discord_metrics(output_file: str = "analysis_report.xlsx") -> str:
     if not evals:
         return "还没有评估结果，请先调用 evaluate_session_validity。"
     
-    valid_count = sum(1 for e in evals if e['status'] == "有效")
-    total_sessions = len(evals)
+    # 建立一个以 session_index 为键的字典方便查找
+    eval_dict = {e['session_index']: e for e in evals}
     
-    # 计算响应时间（简化版：每个会话的第一条回复与第一条消息的时间差）
+    detailed_results = []
+    valid_count = 0
     total_response_time_sec = 0
     responded_sessions = 0
     
     for i, session in enumerate(sessions):
-        if i >= len(evals): continue
-        if evals[i]['status'] != "有效": continue
+        eval_info = eval_dict.get(i, {"status": "未评估", "order_id": "无", "reason": "无"})
         
-        # 寻找第一个非首个发言者的消息作为回复（这里假设第一个发言者是客户）
-        if len(session) < 2: continue
+        # 基础数据
+        res = {
+            "会话索引": i,
+            "对话预览": "\n".join([f"{m['author_name']}: {m['content']}" for m in session[:3]]) + ("..." if len(session) > 3 else ""),
+            "判定状态": eval_info.get("status"),
+            "订单号": eval_info.get("order_id"),
+            "判定理由": eval_info.get("reason"),
+            "响应时间(秒)": 0
+        }
         
-        first_msg = session[0]
-        first_reply = None
-        for msg in session[1:]:
-            if msg['author_name'] != first_msg['author_name']:
-                first_reply = msg
-                break
+        if eval_info.get("status") == "有效":
+            valid_count += 1
+            # 计算响应时间
+            if len(session) >= 2:
+                first_msg = session[0]
+                first_reply = None
+                for msg in session[1:]:
+                    if msg['author_name'] != first_msg['author_name']:
+                        first_reply = msg
+                        break
+                
+                if first_reply:
+                    delta = (first_reply['created_at'] - first_msg['created_at']).total_seconds()
+                    res["响应时间(秒)"] = delta
+                    total_response_time_sec += delta
+                    responded_sessions += 1
         
-        if first_reply:
-            delta = (first_reply['created_at'] - first_msg['created_at']).total_seconds()
-            total_response_time_sec += delta
-            responded_sessions += 1
+        detailed_results.append(res)
 
+    total_sessions = len(sessions)
     avg_response_time = total_response_time_sec / responded_sessions if responded_sessions > 0 else 0
     
     report_text = f"""
@@ -144,11 +159,12 @@ def summarize_discord_metrics(output_file: str = "analysis_report.xlsx") -> str:
     总会话数: {total_sessions}
     有效业务会话: {valid_count} ({valid_count/total_sessions*100:.1f}%)
     平均首次响应时间: {avg_response_time/60:.2f} 分钟
+    结果已保存至 Excel 文件。
     ==========================
     """
     
-    # 导出到 Excel
-    results_df = pd.DataFrame(evals)
+    # 导出详细报表到 Excel
+    results_df = pd.DataFrame(detailed_results)
     save_analysis_excel(results_df, output_file)
     
     return report_text
