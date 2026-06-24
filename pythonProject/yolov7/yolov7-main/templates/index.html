@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLOv7 目标检测（识别快递盒）</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .result-image {
+            max-width: 100%;
+            margin-top: 20px;
+            display: none;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            display: none;
+        }
+        .model-info {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">YOLOv7 目标检测（识别快递盒）</h1>
+        
+        <div class="model-info">
+            <h5>当前使用模型</h5>
+            <p class="mb-0">exp24/best.pt</p>
+        </div>
+        
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="image" class="form-label">选择图片文件 (.jpg, .png, .jpeg)</label>
+                <input type="file" class="form-control" id="image" name="image" accept=".jpg,.jpeg,.png" required>
+            </div>
+            
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">开始检测</button>
+            </div>
+        </form>
+        
+        <div class="loading">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">正在处理中，请稍候...</p>
+        </div>
+        
+        <div class="error-message"></div>
+        
+        <div class="text-center">
+            <img id="resultImage" class="result-image" alt="检测结果">
+        </div>
+    </div>
+
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        // 将Jinja2变量转换为JavaScript变量
+        var errorMessage = "{{ error|default('') }}";
+        var resultImagePath = "{{ result_image|default('') }}";
+        
+        $(document).ready(function() {
+            // 检查URL参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const imageUrl = urlParams.get('image');
+            
+            if (imageUrl) {
+                // 显示加载动画
+                $('.loading').show();
+                $('.error-message').hide();
+                $('#resultImage').hide();
+                
+                // 自动提交表单
+                $('#uploadForm').hide();
+            }
+            
+            // 检查是否有错误信息
+            if (errorMessage) {
+                $('.error-message').text(errorMessage).show();
+            }
+            
+            // 检查是否有结果图片
+            if (resultImagePath) {
+                $('#resultImage').attr('src', resultImagePath).show();
+            }
+            
+            $('#uploadForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                // 显示加载动画
+                $('.loading').show();
+                $('.error-message').hide();
+                $('#resultImage').hide();
+                
+                var formData = new FormData(this);
+                
+                $.ajax({
+                    url: '/upload',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        if (response.success) {
+                            // 显示结果图片
+                            $('#resultImage').attr('src', response.result_path + '?t=' + new Date().getTime())
+                                .show();
+                        }
+                    },
+                    error: function(xhr) {
+                        var errorMsg = xhr.responseJSON ? xhr.responseJSON.error : '发生错误';
+                        $('.error-message').text(errorMsg).show();
+                    },
+                    complete: function() {
+                        $('.loading').hide();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

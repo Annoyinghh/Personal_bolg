@@ -1,0 +1,29 @@
+# LangChain 核心依赖
+langchain==0.3.14
+langchain-core==0.3.30
+langchain-community==0.3.14
+
+# LLM 提供商 SDK
+langchain-openai==0.3.1
+openai==1.59.6
+
+# 工具链
+python-dotenv==1.0.1
+pydantic==2.10.4
+
+# 可选：向量数据库 / Embedding（后续章节使用）
+# faiss-cpu==1.9.0
+# langchain-chroma==0.2.0
+
+# 可选：本地模型 Ollama 支持
+# langchain-ollama==0.2.2
+
+# Notebook 支持
+jupyter==1.1.1
+ipykernel==6.29.5
+
+# RAG 相关依赖
+faiss-cpu==1.9.0
+sentence-transformers==3.3.1
+langchain-community==0.3.14
+langchain-huggingface>=0.1.0

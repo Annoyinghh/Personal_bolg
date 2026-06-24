@@ -1,0 +1,33 @@
+[
+  {"name": "任务标题", "type": "text"},
+  {"name": "任务ID", "type": "number"},
+  {
+    "name": "状态",
+    "type": "select",
+    "options": [
+      {"name": "待做"},
+      {"name": "进行中"},
+      {"name": "评审中"},
+      {"name": "已完成"}
+    ]
+  },
+  {
+    "name": "负责人",
+    "type": "select",
+    "options": [
+      {"name": "开发者 A"},
+      {"name": "开发者 B"}
+    ]
+  },
+  {
+    "name": "里程碑",
+    "type": "select",
+    "options": [
+      {"name": "M1 (后端核心+MVP)"},
+      {"name": "M2 (小程序完整+变现)"},
+      {"name": "M3 (App+推送+上线)"}
+    ]
+  },
+  {"name": "对应功能", "type": "text"},
+  {"name": "验收标准", "type": "text"}
+]

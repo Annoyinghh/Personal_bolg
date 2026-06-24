@@ -1,0 +1,11 @@
+{
+    "proxy_api": "",
+    "openai_api_key": "d580242ed4eb448d92bacbed395e99d0.ZZxbOjlzcS62nkPu",
+    "api_base_url": "https://api.openai.com/v1",
+    "threads": 5,
+    "max_retries": 3,
+    "ktimes_min": 60,
+    "ktimes_max": 180,
+    "wait_min": 2,
+    "wait_max": 8
+}

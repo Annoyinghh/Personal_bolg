@@ -1,0 +1,1 @@
+pyinstaller --onefile --add-data "json;json" --icon="dy.ico" listening.py

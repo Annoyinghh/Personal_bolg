@@ -1,0 +1,273 @@
+2026-05-31 23:37:26 - INFO - ==================================================
+2026-05-31 23:37:26 - INFO - 开始同步: E:/PycharmProjects/usb-folder-sync/test_source -> D:/test_target
+2026-05-31 23:37:26 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\a\b\c\d\e\f\g\deep_file.txt -> D:/test_target\a\b\c\d\e\f\g\deep_file.txt
+2026-05-31 23:37:26 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\meeting_2026May.md -> D:/test_target\chinese_names\meeting_2026May.md
+2026-05-31 23:37:26 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\test_doc_v1.txt -> D:/test_target\chinese_names\test_doc_v1.txt
+2026-05-31 23:37:26 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\subdir\requirements_v2.txt -> D:/test_target\chinese_names\subdir\requirements_v2.txt
+2026-05-31 23:37:26 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\grown_files\log.txt -> D:/test_target\grown_files\log.txt
+2026-05-31 23:37:26 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\config.json -> D:/test_target\new_files\config.json
+2026-05-31 23:37:26 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\new_doc.txt -> D:/test_target\new_files\new_doc.txt
+2026-05-31 23:37:26 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\report_2026.csv -> D:/test_target\new_files\report_2026.csv
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q1\Feb\data\analysis.csv -> D:/test_target\project\2026\Q1\Feb\data\analysis.csv
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q1\Jan\report.txt -> D:/test_target\project\2026\Q1\Jan\report.txt
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q2\Apr\plan.txt -> D:/test_target\project\2026\Q2\Apr\plan.txt
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file with spaces.txt -> D:/test_target\special_names\file with spaces.txt
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file-with-dashes.txt -> D:/test_target\special_names\file-with-dashes.txt
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file_with_underscores.txt -> D:/test_target\special_names\file_with_underscores.txt
+2026-05-31 23:37:27 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\updated_files\meeting_notes.txt -> D:/test_target\updated_files\meeting_notes.txt
+2026-05-31 23:37:27 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\updated_files\data\metrics.json -> D:/test_target\updated_files\data\metrics.json
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\archive.zip -> D:/test_target\various_types\archive.zip
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\config.ini -> D:/test_target\various_types\config.ini
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\data.tsv -> D:/test_target\various_types\data.tsv
+2026-05-31 23:37:27 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\document.pdf -> D:/test_target\various_types\document.pdf
+2026-05-31 23:37:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\photo.jpg -> D:/test_target\various_types\photo.jpg
+2026-05-31 23:37:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\script.py -> D:/test_target\various_types\script.py
+2026-05-31 23:37:28 - INFO - --- 同步完成！更新了 22 个文件，失败 0 个 ---
+2026-05-31 23:46:13 - INFO - ==================================================
+2026-05-31 23:46:13 - INFO - 开始同步 (系统 -> U盘): E:/PycharmProjects/usb-folder-sync/test_source -> D:/test_target
+2026-05-31 23:46:13 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\a\b\c\d\e\f\g\deep_file.txt -> D:/test_target\a\b\c\d\e\f\g\deep_file.txt
+2026-05-31 23:46:13 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\meeting_2026May.md -> D:/test_target\chinese_names\meeting_2026May.md
+2026-05-31 23:46:13 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\test_doc_v1.txt -> D:/test_target\chinese_names\test_doc_v1.txt
+2026-05-31 23:46:13 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\subdir\requirements_v2.txt -> D:/test_target\chinese_names\subdir\requirements_v2.txt
+2026-05-31 23:46:14 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\grown_files\log.txt -> D:/test_target\grown_files\log.txt
+2026-05-31 23:46:14 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\config.json -> D:/test_target\new_files\config.json
+2026-05-31 23:46:14 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\new_doc.txt -> D:/test_target\new_files\new_doc.txt
+2026-05-31 23:46:14 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\report_2026.csv -> D:/test_target\new_files\report_2026.csv
+2026-05-31 23:46:14 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q1\Feb\data\analysis.csv -> D:/test_target\project\2026\Q1\Feb\data\analysis.csv
+2026-05-31 23:46:14 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q1\Jan\report.txt -> D:/test_target\project\2026\Q1\Jan\report.txt
+2026-05-31 23:46:14 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q2\Apr\plan.txt -> D:/test_target\project\2026\Q2\Apr\plan.txt
+2026-05-31 23:46:14 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file with spaces.txt -> D:/test_target\special_names\file with spaces.txt
+2026-05-31 23:46:15 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file-with-dashes.txt -> D:/test_target\special_names\file-with-dashes.txt
+2026-05-31 23:46:15 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file_with_underscores.txt -> D:/test_target\special_names\file_with_underscores.txt
+2026-05-31 23:46:15 - INFO - [跳过] E:/PycharmProjects/usb-folder-sync/test_source\synced_files\notes.md -> D:/test_target\synced_files\notes.md
+2026-05-31 23:46:15 - INFO - [跳过] E:/PycharmProjects/usb-folder-sync/test_source\synced_files\readme.txt -> D:/test_target\synced_files\readme.txt
+2026-05-31 23:46:15 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\updated_files\meeting_notes.txt -> D:/test_target\updated_files\meeting_notes.txt
+2026-05-31 23:46:15 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\updated_files\data\metrics.json -> D:/test_target\updated_files\data\metrics.json
+2026-05-31 23:46:15 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\archive.zip -> D:/test_target\various_types\archive.zip
+2026-05-31 23:46:15 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\config.ini -> D:/test_target\various_types\config.ini
+2026-05-31 23:46:15 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\data.tsv -> D:/test_target\various_types\data.tsv
+2026-05-31 23:46:15 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\document.pdf -> D:/test_target\various_types\document.pdf
+2026-05-31 23:46:15 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\photo.jpg -> D:/test_target\various_types\photo.jpg
+2026-05-31 23:46:15 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\script.py -> D:/test_target\various_types\script.py
+2026-05-31 23:46:15 - INFO - === 同步回合完成 ===
+2026-05-31 23:46:15 - INFO -   总文件数: 24
+2026-05-31 23:46:15 - INFO -   新增: 19  |  覆盖(时间/大小): 3  |  覆盖(内容变更): 0
+2026-05-31 23:46:15 - INFO -   跳过(无变化): 2  |  失败: 0
+2026-05-31 23:46:15 - INFO -   实际更新: 22 个文件
+2026-05-31 23:51:27 - INFO - ==================================================
+2026-05-31 23:51:27 - INFO - 开始同步 (系统 -> U盘): E:/PycharmProjects/usb-folder-sync/test_source -> D:/test_target
+2026-05-31 23:51:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\a\b\c\d\e\f\g\deep_file.txt -> D:/test_target\a\b\c\d\e\f\g\deep_file.txt
+2026-05-31 23:51:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\meeting_2026May.md -> D:/test_target\chinese_names\meeting_2026May.md
+2026-05-31 23:51:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\test_doc_v1.txt -> D:/test_target\chinese_names\test_doc_v1.txt
+2026-05-31 23:51:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\chinese_names\subdir\requirements_v2.txt -> D:/test_target\chinese_names\subdir\requirements_v2.txt
+2026-05-31 23:51:28 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\grown_files\log.txt -> D:/test_target\grown_files\log.txt
+2026-05-31 23:51:28 - INFO -   18B (2026-02-10 09:00) -> 2.6KB (2026-02-10 09:00)
+2026-05-31 23:51:28 - INFO -   1行 -> 3行
+2026-05-31 23:51:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\config.json -> D:/test_target\new_files\config.json
+2026-05-31 23:51:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\new_doc.txt -> D:/test_target\new_files\new_doc.txt
+2026-05-31 23:51:28 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\new_files\report_2026.csv -> D:/test_target\new_files\report_2026.csv
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q1\Feb\data\analysis.csv -> D:/test_target\project\2026\Q1\Feb\data\analysis.csv
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q1\Jan\report.txt -> D:/test_target\project\2026\Q1\Jan\report.txt
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\project\2026\Q2\Apr\plan.txt -> D:/test_target\project\2026\Q2\Apr\plan.txt
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file with spaces.txt -> D:/test_target\special_names\file with spaces.txt
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file-with-dashes.txt -> D:/test_target\special_names\file-with-dashes.txt
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\special_names\file_with_underscores.txt -> D:/test_target\special_names\file_with_underscores.txt
+2026-05-31 23:51:29 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\updated_files\meeting_notes.txt -> D:/test_target\updated_files\meeting_notes.txt
+2026-05-31 23:51:29 - INFO -   157B (2026-03-01 08:00) -> 202B (2026-05-20 14:30)
+2026-05-31 23:51:29 - INFO -   9行 -> 11行
+2026-05-31 23:51:29 - INFO -     L1: -Meeting Notes - OLD
+2026-05-31 23:51:29 - INFO -     L1: +Meeting Notes - Updated
+2026-05-31 23:51:29 - INFO -     L2: -Date: 2026-03-01
+2026-05-31 23:51:29 - INFO -     L2: +Date: 2026-05-20
+2026-05-31 23:51:29 - INFO -     L3: -Attendees: Zhang, Li
+2026-05-31 23:51:29 - INFO -     L3: +Attendees: Zhang, Li, Wang
+2026-05-31 23:51:29 - INFO -     ...(更多差异省略)
+2026-05-31 23:51:29 - INFO - [覆盖] E:/PycharmProjects/usb-folder-sync/test_source\updated_files\data\metrics.json -> D:/test_target\updated_files\data\metrics.json
+2026-05-31 23:51:29 - INFO -   92B (2026-03-01 08:00) -> 115B (2026-05-20 14:30)
+2026-05-31 23:51:29 - INFO -   5行 -> 6行
+2026-05-31 23:51:29 - INFO -     L2: -  "last_updated": "2026-03-01",
+2026-05-31 23:51:29 - INFO -     L2: +  "last_updated": "2026-05-20",
+2026-05-31 23:51:29 - INFO -     L3: -  "total_files_synced": 100,
+2026-05-31 23:51:29 - INFO -     L3: +  "total_files_synced": 1234,
+2026-05-31 23:51:29 - INFO -     L4: -  "total_size_mb": 50.0
+2026-05-31 23:51:29 - INFO -     L4: +  "total_size_mb": 567.8,
+2026-05-31 23:51:29 - INFO -     ...(更多差异省略)
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\archive.zip -> D:/test_target\various_types\archive.zip
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\config.ini -> D:/test_target\various_types\config.ini
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\data.tsv -> D:/test_target\various_types\data.tsv
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\document.pdf -> D:/test_target\various_types\document.pdf
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\photo.jpg -> D:/test_target\various_types\photo.jpg
+2026-05-31 23:51:29 - INFO - [新增] E:/PycharmProjects/usb-folder-sync/test_source\various_types\script.py -> D:/test_target\various_types\script.py
+2026-05-31 23:51:30 - INFO - --- 同步完成！更新 22 个文件(覆盖 3 个)，失败 0 个 ---
+2026-05-31 23:51:49 - INFO - [还原] e:\PycharmProjects\usb-folder-sync\.sync_backups\2026-05-31_23-51-27\grown_files\log.txt -> D:/test_target\grown_files\log.txt
+2026-05-31 23:51:49 - INFO - [还原] e:\PycharmProjects\usb-folder-sync\.sync_backups\2026-05-31_23-51-27\updated_files\meeting_notes.txt -> D:/test_target\updated_files\meeting_notes.txt
+2026-05-31 23:51:49 - INFO - [还原] e:\PycharmProjects\usb-folder-sync\.sync_backups\2026-05-31_23-51-27\updated_files\data\metrics.json -> D:/test_target\updated_files\data\metrics.json
+2026-05-31 23:51:49 - INFO - --- 撤销完成！还原 3 个文件，失败 0 个 ---
+2026-05-31 23:57:50 - INFO - ============================================================
+2026-05-31 23:57:50 - INFO - 开始同步 (系统 -> U盘)
+2026-05-31 23:57:50 - INFO -   源: E:/PycharmProjects/usb-folder-sync/test_source
+2026-05-31 23:57:50 - INFO -   目标: D:/test_target
+2026-05-31 23:57:50 - INFO - 新建文件夹: D:/test_target\a
+2026-05-31 23:57:50 - INFO - 新建文件夹: D:/test_target\a\b
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\a\b\c
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\a\b\c\d
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\a\b\c\d\e
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\a\b\c\d\e\f
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\a\b\c\d\e\f\g
+2026-05-31 23:57:51 - INFO - [新增] a\b\c\d\e\f\g\deep_file.txt
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\chinese_names
+2026-05-31 23:57:51 - INFO - [新增] chinese_names\meeting_2026May.md
+2026-05-31 23:57:51 - INFO - [新增] chinese_names\test_doc_v1.txt
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\chinese_names\subdir
+2026-05-31 23:57:51 - INFO - [新增] chinese_names\subdir\requirements_v2.txt
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\empty_dir
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\empty_dir\nested_empty
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\empty_dir\nested_empty\sub
+2026-05-31 23:57:51 - INFO - [覆盖] grown_files\log.txt
+2026-05-31 23:57:51 - INFO -   18B (2026-02-10 09:00:00) -> 2.6KB (2026-02-10 09:00:00)
+2026-05-31 23:57:51 - INFO -   1行 -> 3行
+2026-05-31 23:57:51 - INFO - 新建文件夹: D:/test_target\new_files
+2026-05-31 23:57:51 - INFO - [新增] new_files\config.json
+2026-05-31 23:57:51 - INFO - [新增] new_files\new_doc.txt
+2026-05-31 23:57:51 - INFO - [新增] new_files\report_2026.csv
+2026-05-31 23:57:52 - INFO - 新建文件夹: D:/test_target\project\2026
+2026-05-31 23:57:52 - INFO - 新建文件夹: D:/test_target\project\2026\Q1
+2026-05-31 23:57:52 - INFO - 新建文件夹: D:/test_target\project\2026\Q1\Feb
+2026-05-31 23:57:52 - INFO - 新建文件夹: D:/test_target\project\2026\Q1\Feb\data
+2026-05-31 23:57:52 - INFO - [新增] project\2026\Q1\Feb\data\analysis.csv
+2026-05-31 23:57:52 - INFO - 新建文件夹: D:/test_target\project\2026\Q1\Jan
+2026-05-31 23:57:52 - INFO - [新增] project\2026\Q1\Jan\report.txt
+2026-05-31 23:57:52 - INFO - 新建文件夹: D:/test_target\project\2026\Q2
+2026-05-31 23:57:52 - INFO - 新建文件夹: D:/test_target\project\2026\Q2\Apr
+2026-05-31 23:57:52 - INFO - [新增] project\2026\Q2\Apr\plan.txt
+2026-05-31 23:57:52 - INFO - 新建文件夹: D:/test_target\special_names
+2026-05-31 23:57:52 - INFO - [新增] special_names\file with spaces.txt
+2026-05-31 23:57:52 - INFO - [新增] special_names\file-with-dashes.txt
+2026-05-31 23:57:52 - INFO - [新增] special_names\file_with_underscores.txt
+2026-05-31 23:57:52 - INFO - [覆盖] updated_files\meeting_notes.txt
+2026-05-31 23:57:52 - INFO -   157B (2026-03-01 08:00:00) -> 202B (2026-05-20 14:30:00)
+2026-05-31 23:57:52 - INFO -   9行 -> 11行
+2026-05-31 23:57:52 - INFO -     L1: -Meeting Notes - OLD
+2026-05-31 23:57:52 - INFO -     L1: +Meeting Notes - Updated
+2026-05-31 23:57:52 - INFO -     L2: -Date: 2026-03-01
+2026-05-31 23:57:52 - INFO -     L2: +Date: 2026-05-20
+2026-05-31 23:57:52 - INFO -     L3: -Attendees: Zhang, Li
+2026-05-31 23:57:52 - INFO -     L3: +Attendees: Zhang, Li, Wang
+2026-05-31 23:57:52 - INFO -     ...(更多差异省略)
+2026-05-31 23:57:52 - INFO - [覆盖] updated_files\data\metrics.json
+2026-05-31 23:57:52 - INFO -   92B (2026-03-01 08:00:00) -> 115B (2026-05-20 14:30:00)
+2026-05-31 23:57:52 - INFO -   5行 -> 6行
+2026-05-31 23:57:52 - INFO -     L2: -  "last_updated": "2026-03-01",
+2026-05-31 23:57:52 - INFO -     L2: +  "last_updated": "2026-05-20",
+2026-05-31 23:57:52 - INFO -     L3: -  "total_files_synced": 100,
+2026-05-31 23:57:52 - INFO -     L3: +  "total_files_synced": 1234,
+2026-05-31 23:57:52 - INFO -     L4: -  "total_size_mb": 50.0
+2026-05-31 23:57:52 - INFO -     L4: +  "total_size_mb": 567.8,
+2026-05-31 23:57:52 - INFO -     ...(更多差异省略)
+2026-05-31 23:57:52 - INFO - [新增] various_types\archive.zip
+2026-05-31 23:57:52 - INFO - [新增] various_types\config.ini
+2026-05-31 23:57:52 - INFO - [新增] various_types\data.tsv
+2026-05-31 23:57:52 - INFO - [新增] various_types\document.pdf
+2026-05-31 23:57:52 - INFO - [新增] various_types\photo.jpg
+2026-05-31 23:57:52 - INFO - [新增] various_types\script.py
+2026-05-31 23:57:52 - INFO - --- 同步完成 (系统 -> U盘) ---
+2026-05-31 23:57:52 - INFO -   总文件数: 24
+2026-05-31 23:57:52 - INFO -   新增文件: 19 个
+2026-05-31 23:57:52 - INFO -   覆盖文件: 3 个
+2026-05-31 23:57:52 - INFO -   跳过文件: 2 个 (无变化)
+2026-05-31 23:57:52 - INFO -   失败: 0 个
+2026-05-31 23:57:52 - INFO -   新建文件夹: 21 个
+2026-05-31 23:57:52 - INFO -   备份位置: e:\PycharmProjects\usb-folder-sync\.sync_backups\2026-05-31_23-57-50
+2026-05-31 23:57:52 - INFO -   --- 新增的文件 ---
+2026-05-31 23:57:52 - INFO -     + a\b\c\d\e\f\g\deep_file.txt (35B)
+2026-05-31 23:57:52 - INFO -     + chinese_names\meeting_2026May.md (69B)
+2026-05-31 23:57:52 - INFO -     + chinese_names\test_doc_v1.txt (23B)
+2026-05-31 23:57:52 - INFO -     + chinese_names\subdir\requirements_v2.txt (95B)
+2026-05-31 23:57:52 - INFO -     + new_files\config.json (161B)
+2026-05-31 23:57:52 - INFO -     + new_files\new_doc.txt (80B)
+2026-05-31 23:57:52 - INFO -     + new_files\report_2026.csv (104B)
+2026-05-31 23:57:52 - INFO -     + project\2026\Q1\Feb\data\analysis.csv (39B)
+2026-05-31 23:57:52 - INFO -     + project\2026\Q1\Jan\report.txt (42B)
+2026-05-31 23:57:52 - INFO -     + project\2026\Q2\Apr\plan.txt (78B)
+2026-05-31 23:57:52 - INFO -     + special_names\file with spaces.txt (21B)
+2026-05-31 23:57:52 - INFO -     + special_names\file-with-dashes.txt (21B)
+2026-05-31 23:57:52 - INFO -     + special_names\file_with_underscores.txt (26B)
+2026-05-31 23:57:52 - INFO -     + various_types\archive.zip (88B)
+2026-05-31 23:57:52 - INFO -     + various_types\config.ini (78B)
+2026-05-31 23:57:52 - INFO -     + various_types\data.tsv (68B)
+2026-05-31 23:57:52 - INFO -     + various_types\document.pdf (344B)
+2026-05-31 23:57:52 - INFO -     + various_types\photo.jpg (117B)
+2026-05-31 23:57:52 - INFO -     + various_types\script.py (146B)
+2026-05-31 23:57:52 - INFO -   --- 覆盖的文件 ---
+2026-05-31 23:57:52 - INFO -     ~ grown_files\log.txt (18B -> 2.6KB)
+2026-05-31 23:57:52 - INFO -     ~ updated_files\meeting_notes.txt (157B -> 202B)
+2026-05-31 23:57:52 - INFO -     ~ updated_files\data\metrics.json (92B -> 115B)
+2026-05-31 23:57:52 - INFO -   --- 新建的文件夹 ---
+2026-05-31 23:57:52 - INFO -     [dir] a
+2026-05-31 23:57:52 - INFO -     [dir] a\b
+2026-05-31 23:57:52 - INFO -     [dir] a\b\c
+2026-05-31 23:57:52 - INFO -     [dir] a\b\c\d
+2026-05-31 23:57:52 - INFO -     [dir] a\b\c\d\e
+2026-05-31 23:57:52 - INFO -     [dir] a\b\c\d\e\f
+2026-05-31 23:57:52 - INFO -     [dir] a\b\c\d\e\f\g
+2026-05-31 23:57:52 - INFO -     [dir] chinese_names
+2026-05-31 23:57:52 - INFO -     [dir] chinese_names\subdir
+2026-05-31 23:57:52 - INFO -     [dir] empty_dir
+2026-05-31 23:57:52 - INFO -     [dir] empty_dir\nested_empty
+2026-05-31 23:57:52 - INFO -     [dir] empty_dir\nested_empty\sub
+2026-05-31 23:57:52 - INFO -     [dir] new_files
+2026-05-31 23:57:52 - INFO -     [dir] project\2026
+2026-05-31 23:57:52 - INFO -     [dir] project\2026\Q1
+2026-05-31 23:57:52 - INFO -     [dir] project\2026\Q1\Feb
+2026-05-31 23:57:52 - INFO -     [dir] project\2026\Q1\Feb\data
+2026-05-31 23:57:52 - INFO -     [dir] project\2026\Q1\Jan
+2026-05-31 23:57:52 - INFO -     [dir] project\2026\Q2
+2026-05-31 23:57:52 - INFO -     [dir] project\2026\Q2\Apr
+2026-05-31 23:57:52 - INFO -     [dir] special_names
+2026-05-31 23:58:18 - INFO - [还原文件] grown_files\log.txt
+2026-05-31 23:58:18 - INFO - [还原文件] updated_files\meeting_notes.txt
+2026-05-31 23:58:18 - INFO - [还原文件] updated_files\data\metrics.json
+2026-05-31 23:58:18 - INFO - [删除新增文件] a\b\c\d\e\f\g\deep_file.txt
+2026-05-31 23:58:18 - INFO - [删除新增文件] chinese_names\meeting_2026May.md
+2026-05-31 23:58:18 - INFO - [删除新增文件] chinese_names\test_doc_v1.txt
+2026-05-31 23:58:18 - INFO - [删除新增文件] chinese_names\subdir\requirements_v2.txt
+2026-05-31 23:58:19 - INFO - [删除新增文件] new_files\config.json
+2026-05-31 23:58:19 - INFO - [删除新增文件] new_files\new_doc.txt
+2026-05-31 23:58:19 - INFO - [删除新增文件] new_files\report_2026.csv
+2026-05-31 23:58:19 - INFO - [删除新增文件] project\2026\Q1\Feb\data\analysis.csv
+2026-05-31 23:58:19 - INFO - [删除新增文件] project\2026\Q1\Jan\report.txt
+2026-05-31 23:58:19 - INFO - [删除新增文件] project\2026\Q2\Apr\plan.txt
+2026-05-31 23:58:19 - INFO - [删除新增文件] special_names\file with spaces.txt
+2026-05-31 23:58:19 - INFO - [删除新增文件] special_names\file-with-dashes.txt
+2026-05-31 23:58:19 - INFO - [删除新增文件] special_names\file_with_underscores.txt
+2026-05-31 23:58:19 - INFO - [删除新增文件] various_types\archive.zip
+2026-05-31 23:58:19 - INFO - [删除新增文件] various_types\config.ini
+2026-05-31 23:58:19 - INFO - [删除新增文件] various_types\data.tsv
+2026-05-31 23:58:19 - INFO - [删除新增文件] various_types\document.pdf
+2026-05-31 23:58:19 - INFO - [删除新增文件] various_types\photo.jpg
+2026-05-31 23:58:19 - INFO - [删除新增文件] various_types\script.py
+2026-05-31 23:58:19 - INFO - [移除空文件夹] special_names
+2026-05-31 23:58:19 - INFO - [移除空文件夹] project\2026\Q2\Apr
+2026-05-31 23:58:19 - INFO - [移除空文件夹] project\2026\Q2
+2026-05-31 23:58:19 - INFO - [移除空文件夹] project\2026\Q1\Jan
+2026-05-31 23:58:19 - INFO - [移除空文件夹] project\2026\Q1\Feb\data
+2026-05-31 23:58:19 - INFO - [移除空文件夹] project\2026\Q1\Feb
+2026-05-31 23:58:19 - INFO - [移除空文件夹] project\2026\Q1
+2026-05-31 23:58:19 - INFO - [移除空文件夹] project\2026
+2026-05-31 23:58:19 - INFO - [移除空文件夹] new_files
+2026-05-31 23:58:19 - INFO - [移除空文件夹] empty_dir\nested_empty\sub
+2026-05-31 23:58:19 - INFO - [移除空文件夹] empty_dir\nested_empty
+2026-05-31 23:58:19 - INFO - [移除空文件夹] empty_dir
+2026-05-31 23:58:19 - INFO - [移除空文件夹] chinese_names\subdir
+2026-05-31 23:58:19 - INFO - [移除空文件夹] chinese_names
+2026-05-31 23:58:19 - INFO - [移除空文件夹] a\b\c\d\e\f\g
+2026-05-31 23:58:19 - INFO - [移除空文件夹] a\b\c\d\e\f
+2026-05-31 23:58:19 - INFO - [移除空文件夹] a\b\c\d\e
+2026-05-31 23:58:19 - INFO - [移除空文件夹] a\b\c\d
+2026-05-31 23:58:19 - INFO - [移除空文件夹] a\b\c
+2026-05-31 23:58:19 - INFO - [移除空文件夹] a\b
+2026-05-31 23:58:19 - INFO - [移除空文件夹] a
+2026-05-31 23:58:19 - INFO - --- 撤销完成 ---
+2026-05-31 23:58:19 - INFO -   还原文件: 3 个
+2026-05-31 23:58:19 - INFO -   删除新增文件: 19 个
+2026-05-31 23:58:19 - INFO -   移除新建文件夹: 21 个

@@ -1,0 +1,12 @@
+train: E:/PycharmProjects/pythonProject/yolov7/datasets/ccpd_yolo/images/train
+val: E:/PycharmProjects/pythonProject/yolov7/datasets/ccpd_yolo/images/val
+
+# number of classes
+nc: 1
+# class names
+names: ['license_plate']
+
+# number of keypoints
+kpt_shape: [4, 2]  # 4 keypoints, each with x and y
+# keypoint names (optional, for pose task)
+kpt_names: ['lt', 'rt', 'rb', 'lb']  # left-top, right-top, right-bottom, left-bottom

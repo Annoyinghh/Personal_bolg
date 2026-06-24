@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Test Agent</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <script src="https://unpkg.com/element-plus"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; }
+        #app { padding: 20px; max-width: 1400px; margin: 0 auto; }
+        .header { margin-bottom: 30px; }
+        .content { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .panel { background: #f5f5f5; padding: 20px; border-radius: 8px; }
+        .code-output { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 4px;
+                       font-family: 'Courier New', monospace; overflow-x: auto; max-height: 600px; }
+        .flowchart-container { background: white; padding: 15px; border-radius: 4px; }
+        .api-list { max-height: 400px; overflow-y: auto; }
+        .api-item { padding: 10px; margin: 5px 0; background: white; border-radius: 4px; cursor: pointer; }
+        .api-item:hover { background: #e8f4ff; }
+        .api-item.selected { background: #d4e9ff; border: 2px solid #409eff; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <h1>🤖 AI Test Agent</h1>
+            <p>AI驱动的自动化测试用例生成平台</p>
+        </div>
+
+        <el-tabs v-model="activeTab">
+            <el-tab-pane label="解析API文档" name="parse">
+                <div class="content">
+                    <div class="panel">
+                        <h3>输入API文档URL</h3>
+                        <el-alert type="info" :closable="false" style="margin-bottom: 15px;">
+                            <strong>支持的文档类型：</strong><br>
+                            • Swagger JSON: http://host/v2/api-docs<br>
+                            • Knife4j: http://host/v2/api-docs 或 /v3/api-docs<br>
+                            • OpenAPI JSON: http://host/openapi.json<br>
+                            <br>
+                            <strong>提示：</strong>如果是Swagger UI或Knife4j页面，请将URL改为对应的api-docs地址
+                        </el-alert>
+                        <el-form :model="docForm" label-width="120px">
+                            <el-form-item label="文档URL">
+                                <el-input v-model="docForm.url" placeholder="http://192.168.1.196:8081/v2/api-docs"></el-input>
+                            </el-form-item>
+                            <el-form-item label="文档类型">
+                                <el-select v-model="docForm.type">
+                                    <el-option label="自动识别" value="auto"></el-option>
+                                    <el-option label="Swagger/OpenAPI" value="swagger"></el-option>
+                                    <el-option label="Knife4j" value="knife4j"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item>
+                                <el-button type="primary" @click="parseAPIDoc" :loading="parseLoading">
+                                    解析接口
+                                </el-button>
+                            </el-form-item>
+                        </el-form>
+
+                        <div v-if="apiList.length > 0">
+                            <h3>发现的接口 ({{ apiList.length }})</h3>
+                            <div class="api-list">
+                                <div v-for="(api, index) in apiList" :key="index"
+                                     class="api-item"
+                                     :class="{ selected: selectedApis.includes(index) }"
+                                     @click="toggleApiSelection(index)">
+                                    <strong>{{ api.method }}</strong> {{ api.url }}
+                                    <div style="font-size: 12px; color: #666;">{{ api.description }}</div>
+                                </div>
+                            </div>
+                            <el-button type="success" @click="generateBatchTests"
+                                       :disabled="selectedApis.length === 0"
+                                       :loading="batchLoading"
+                                       style="margin-top: 10px; width: 100%;">
+                                为选中的 {{ selectedApis.length }} 个接口生成测试
+                            </el-button>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>生成的测试代码</h3>
+                        <div v-if="batchTestCode">
+                            <el-button-group style="margin-bottom: 10px;">
+                                <el-button size="small" @click="copyCode(batchTestCode)">复制代码</el-button>
+                                <el-button size="small" @click="downloadCode(batchTestCode, 'test_apis.py')">下载为.py文件</el-button>
+                                <el-button size="small" type="success" @click="showRunInstructions">如何运行</el-button>
+                            </el-button-group>
+                            <div class="code-output">
+                                <pre>{{ batchTestCode }}</pre>
+                            </div>
+                        </div>
+                        <div v-else style="color: #999;">
+                            测试代码将显示在这里...
+                        </div>
+                    </div>
+                </div>
+            </el-tab-pane>
+
+            <el-tab-pane label="单个接口测试" name="generate">
+                <div class="content">
+                    <div class="panel">
+                        <h3>接口信息</h3>
+                        <el-form :model="apiSpec" label-width="100px">
+                            <el-form-item label="请求方法">
+                                <el-select v-model="apiSpec.method">
+                                    <el-option label="GET" value="GET"></el-option>
+                                    <el-option label="POST" value="POST"></el-option>
+                                    <el-option label="PUT" value="PUT"></el-option>
+                                    <el-option label="DELETE" value="DELETE"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item label="接口URL">
+                                <el-input v-model="apiSpec.url" placeholder="/api/users"></el-input>
+                            </el-form-item>
+                            <el-form-item label="接口描述">
+                                <el-input v-model="apiSpec.description" type="textarea" :rows="3"></el-input>
+                            </el-form-item>
+                            <el-form-item label="测试框架">
+                                <el-select v-model="testFramework">
+                                    <el-option label="pytest" value="pytest"></el-option>
+                                    <el-option label="unittest" value="unittest"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item>
+                                <el-button type="primary" @click="generateTests" :loading="loading">
+                                    生成测试用例
+                                </el-button>
+                                <el-button @click="generateFlowchart" :loading="flowchartLoading">
+                                    生成流程图
+                                </el-button>
+                            </el-form-item>
+                        </el-form>
+                    </div>
+
+                    <div class="panel">
+                        <h3>生成的测试代码</h3>
+                        <div v-if="testCode">
+                            <el-button-group style="margin-bottom: 10px;">
+                                <el-button size="small" @click="copyCode(testCode)">复制代码</el-button>
+                                <el-button size="small" @click="downloadCode(testCode, 'test_single.py')">下载为.py文件</el-button>
+                                <el-button size="small" type="success" @click="showRunInstructions">如何运行</el-button>
+                            </el-button-group>
+                            <div class="code-output">
+                                <pre>{{ testCode }}</pre>
+                            </div>
+                        </div>
+                        <div v-else style="color: #999;">
+                            测试代码将显示在这里...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-top: 20px;" v-if="flowchart">
+                    <h3>测试流程图</h3>
+                    <div class="flowchart-container">
+                        <div class="mermaid">{{ flowchart }}</div>
+                    </div>
+                </div>
+            </el-tab-pane>
+        </el-tabs>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    activeTab: 'parse',
+                    docForm: {
+                        url: '',
+                        type: 'auto'
+                    },
+                    apiList: [],
+                    selectedApis: [],
+                    apiSpec: {
+                        method: 'GET',
+                        url: '',
+                        description: ''
+                    },
+                    testFramework: 'pytest',
+                    testCode: '',
+                    batchTestCode: '',
+                    flowchart: '',
+                    loading: false,
+                    parseLoading: false,
+                    batchLoading: false,
+                    flowchartLoading: false
+                }
+            },
+            methods: {
+                async parseAPIDoc() {
+                    if (!this.docForm.url) {
+                        ElementPlus.ElMessage.warning('请输入API文档URL');
+                        return;
+                    }
+
+                    this.parseLoading = true;
+                    try {
+                        const response = await fetch('http://localhost:5555/api/parse-api-doc', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                doc_url: this.docForm.url,
+                                doc_type: this.docForm.type
+                            })
+                        });
+                        const data = await response.json();
+                        console.log('Received data:', data);
+                        console.log('APIs:', data.apis);
+
+                        if (data.success && data.apis && Array.isArray(data.apis)) {
+                            this.apiList = data.apis;
+                            this.selectedApis = [];
+                            ElementPlus.ElMessage.success(`成功解析 ${data.count} 个接口`);
+                        } else {
+                            ElementPlus.ElMessage.error('返回数据格式错误');
+                            console.error('Invalid data format:', data);
+                        }
+                    } catch (error) {
+                        console.error('Parse error:', error);
+                        ElementPlus.ElMessage.error('解析失败: ' + error.message);
+                    } finally {
+                        this.parseLoading = false;
+                    }
+                },
+                toggleApiSelection(index) {
+                    const idx = this.selectedApis.indexOf(index);
+                    if (idx > -1) {
+                        this.selectedApis.splice(idx, 1);
+                    } else {
+                        this.selectedApis.push(index);
+                    }
+                },
+                async generateBatchTests() {
+                    this.batchLoading = true;
+                    this.batchTestCode = ''; // 清空之前的结果
+
+                    try {
+                        const selectedApiSpecs = this.selectedApis.map(i => this.apiList[i]);
+
+                        ElementPlus.ElMessage.info(`正在为 ${selectedApiSpecs.length} 个接口生成测试用例，请稍候...`);
+
+                        const response = await fetch('http://localhost:5555/api/batch-generate-testcases', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(selectedApiSpecs)
+                        });
+
+                        if (!response.ok) {
+                            const error = await response.json();
+                            throw new Error(error.detail || '生成失败');
+                        }
+
+                        const data = await response.json();
+                        this.batchTestCode = data.test_code;
+                        ElementPlus.ElMessage.success(`成功生成 ${data.api_count} 个接口的测试用例`);
+                    } catch (error) {
+                        console.error('Batch generation error:', error);
+                        ElementPlus.ElMessage.error('生成失败: ' + error.message);
+                    } finally {
+                        this.batchLoading = false;
+                    }
+                },
+                async generateTests() {
+                    if (!this.apiSpec.url || !this.apiSpec.description) {
+                        ElementPlus.ElMessage.warning('请填写完整的接口信息');
+                        return;
+                    }
+
+                    this.loading = true;
+                    try {
+                        const response = await fetch('http://localhost:5555/api/generate-testcases', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                api_spec: this.apiSpec,
+                                test_framework: this.testFramework
+                            })
+                        });
+                        const data = await response.json();
+                        this.testCode = data.test_code;
+                        ElementPlus.ElMessage.success('测试用例生成成功');
+                    } catch (error) {
+                        ElementPlus.ElMessage.error('生成失败: ' + error.message);
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                async generateFlowchart() {
+                    if (!this.apiSpec.url || !this.apiSpec.description) {
+                        ElementPlus.ElMessage.warning('请填写完整的接口信息');
+                        return;
+                    }
+
+                    this.flowchartLoading = true;
+                    try {
+                        const response = await fetch('http://localhost:5555/api/generate-flowchart', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                api_spec: this.apiSpec,
+                                test_framework: this.testFramework
+                            })
+                        });
+                        const data = await response.json();
+                        this.flowchart = data.flowchart.replace(/```mermaid\n?/g, '').replace(/```/g, '');
+                        this.$nextTick(() => {
+                            mermaid.init(undefined, document.querySelectorAll('.mermaid'));
+                        });
+                        ElementPlus.ElMessage.success('流程图生成成功');
+                    } catch (error) {
+                        ElementPlus.ElMessage.error('生成失败: ' + error.message);
+                    } finally {
+                        this.flowchartLoading = false;
+                    }
+                },
+                copyCode(code) {
+                    navigator.clipboard.writeText(code).then(() => {
+                        ElementPlus.ElMessage.success('代码已复制到剪贴板');
+                    }).catch(() => {
+                        ElementPlus.ElMessage.error('复制失败，请手动复制');
+                    });
+                },
+                downloadCode(code, filename) {
+                    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    ElementPlus.ElMessage.success('文件已下载');
+                },
+                showRunInstructions() {
+                    ElementPlus.ElMessageBox.alert(
+                        `<strong>运行测试代码的步骤：</strong><br><br>
+                        <strong>1. 保存代码</strong><br>
+                        点击"下载为.py文件"或手动复制代码保存为 test_apis.py<br><br>
+
+                        <strong>2. 安装依赖</strong><br>
+                        <code>pip install pytest requests</code><br><br>
+
+                        <strong>3. 修改配置</strong><br>
+                        打开 test_apis.py，修改 BASE_URL 为你的实际API地址<br>
+                        例如：BASE_URL = "http://192.168.1.196:8081"<br><br>
+
+                        <strong>4. 运行测试</strong><br>
+                        <code>pytest test_apis.py -v</code><br><br>
+
+                        <strong>5. 生成HTML报告（可选）</strong><br>
+                        <code>pytest test_apis.py --html=report.html</code><br><br>
+
+                        <strong>提示：</strong>确保API服务正在运行，并且网络可访问`,
+                        '如何运行测试',
+                        {
+                            dangerouslyUseHTMLString: true,
+                            confirmButtonText: '知道了'
+                        }
+                    );
+                }
+            },
+            mounted() {
+                mermaid.initialize({ startOnLoad: false, theme: 'default' });
+            }
+        }).use(ElementPlus).mount('#app');
+    </script>
+</body>
+</html>

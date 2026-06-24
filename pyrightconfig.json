@@ -1,0 +1,59 @@
+{
+  "venvPath": "E:\\anaconda3",
+  "venv": "",
+  "pythonVersion": "3.9",
+  "pythonPlatform": "Windows",
+  "extraPaths": [
+    "E:\\anaconda3\\Lib\\site-packages",
+    "electronic-file-cabinet",
+    "ai-flowchart-generator",
+    "ai-test-agent",
+    "ai-video-generator",
+    "django-erp-system",
+    "langchain-learning",
+    "offline-excel",
+    "pythonProject",
+    "schedule-manager",
+    "tampermonkey_ask_script",
+    "Algorithm",
+    "RPA_Studio"
+  ],
+  "executionEnvironments": [
+    {
+      "root": "electronic-file-cabinet"
+    },
+    {
+      "root": "ai-flowchart-generator"
+    },
+    {
+      "root": "ai-test-agent"
+    },
+    {
+      "root": "ai-video-generator"
+    },
+    {
+      "root": "django-erp-system"
+    },
+    {
+      "root": "langchain-learning"
+    },
+    {
+      "root": "offline-excel"
+    },
+    {
+      "root": "pythonProject"
+    },
+    {
+      "root": "schedule-manager"
+    },
+    {
+      "root": "tampermonkey_ask_script"
+    },
+    {
+      "root": "Algorithm"
+    },
+    {
+      "root": "RPA_Studio"
+    }
+  ]
+}

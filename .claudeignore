@@ -1,0 +1,39 @@
+# Ignore virtual environments
+**/venv/
+**/.venv/
+**/env/
+**/.env/
+
+# Ignore package manager directories
+**/node_modules/
+**/bower_components/
+
+# Ignore IDE files and git metadata
+**/.git/
+**/.idea/
+**/.vscode/
+**/.pytest_cache/
+**/.gstack/
+**/.agents/
+**/.agent/
+
+# Ignore logs and caches
+**/logs/
+**/*.log
+**/__pycache__/
+**/*.pyc
+
+# Ignore large binary/data files
+**/*.db
+**/*.sqlite
+**/*.pt
+**/*.gguf
+**/*.zip
+**/*.tar.gz
+**/*.xlsx
+**/*.pdf
+
+# Ignore build artifacts
+**/dist/
+**/build/
+**/out/

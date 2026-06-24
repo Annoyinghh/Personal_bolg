@@ -1,0 +1,13 @@
+.agent/
+.agents/
+.claude/
+.gstack/
+.pytest_cache/
+.vscode/
+chilema/
+offline-excel/
+node_modules/
+build/
+dist/
+*.pkg
+*.exe

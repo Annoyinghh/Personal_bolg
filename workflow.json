@@ -1,0 +1,41 @@
+{
+  "client_token": "lunch_decision_maker_task_notify_wf_004",
+  "title": "新任务创建自动群通知",
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "AddRecordTrigger",
+      "title": "当「任务清单」新增任务时触发",
+      "next": "step_2",
+      "data": {
+        "table_name": "任务清单",
+        "watched_field_name": "任务标题"
+      }
+    },
+    {
+      "id": "step_2",
+      "type": "LarkMessageAction",
+      "title": "发送群消息通知",
+      "next": null,
+      "data": {
+        "receiver": [{ "value_type": "group", "value": { "id": "oc_173b78c7bb5cff50ab6e1e3afc472b6e" } }],
+        "send_to_everyone": false,
+        "title": [{ "value_type": "text", "value": "🔔 新增开发任务通知" }],
+        "content": [
+          { "value_type": "text", "value": "新增了一项开发任务：\n\n" },
+          { "value_type": "text", "value": "📌 **任务标题**: " },
+          { "value_type": "ref", "value": "$.step_1.fldxPZf4ZQ" },
+          { "value_type": "text", "value": "\n👤 **负责人**: " },
+          { "value_type": "ref", "value": "$.step_1.fldbqnCzfG" },
+          { "value_type": "text", "value": "\n📅 **里程碑**: " },
+          { "value_type": "ref", "value": "$.step_1.fldzkQEvZt" },
+          { "value_type": "text", "value": "\n🎯 **对应功能**: " },
+          { "value_type": "ref", "value": "$.step_1.fld9QhBYwN" },
+          { "value_type": "text", "value": "\n📋 **验收标准**: " },
+          { "value_type": "ref", "value": "$.step_1.fldKghrSPW" }
+        ],
+        "btn_list": []
+      }
+    }
+  ]
+}
